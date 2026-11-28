@@ -2,6 +2,7 @@
 
 # /// script
 # dependencies = [
+#     "huggingface-hub==2.5.0",
 #     "marimo",
 #     "torch==2.15.0",
 #     "torchvision==0.29.2",
@@ -22,6 +23,7 @@ with app.setup:
 
     import marimo as mo
     import torch
+    from huggingface_hub import scan_cache_dir
     from transformers import (
         AutoModelForQuestionAnswering,
         AutoTokenizer,
