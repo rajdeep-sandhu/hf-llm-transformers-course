@@ -534,5 +534,48 @@ def _(image_url):
     )
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Automatic Speech Recognition
+
+    Convert speech to text.
+
+    - `openai/whisper-large-v3` is recommended by the course, but it takes around 19 minutes on a 2 CPU core Codespace.
+    - `openai/whisper-tiny` takes 14s, with a tradeoff in accuracy.
+    """)
+
+
+@app.cell
+def _():
+    audio_url: str = "https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac"
+    return (audio_url,)
+
+
+@app.function
+@mo.persistent_cache
+def transcribe_audio(audio_url: str):
+    """Transcribe the provided audio.
+
+    Args:
+        audio_url: url of the audio.
+    """
+    audio_transcriber = pipeline(
+        task="automatic-speech-recognition", model="openai/whisper-base"
+    )
+
+    return audio_transcriber(audio_url)
+
+
+@app.cell
+def _(audio_url: str):
+    mo.audio(src=audio_url)
+
+
+@app.cell
+def _(audio_url: str):
+    transcribe_audio(audio_url=audio_url)
+
+
 if __name__ == "__main__":
     app.run()
