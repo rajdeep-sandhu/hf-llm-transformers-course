@@ -571,12 +571,7 @@ def transcribe_audio(audio_url: str):
 
 @app.cell
 def _(audio_url: str):
-    mo.audio(src=audio_url)
-
-
-@app.cell
-def _(audio_url: str):
-    transcribe_audio(audio_url=audio_url)
+    mo.vstack([mo.audio(src=audio_url), transcribe_audio(audio_url=audio_url)])
 
 
 if __name__ == "__main__":
