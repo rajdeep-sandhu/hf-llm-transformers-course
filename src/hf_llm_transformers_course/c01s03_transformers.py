@@ -623,9 +623,31 @@ def clear_hf_cache() -> tuple[list[dict[str, Any]], str]:
     return repos, expected_freed_size
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
-    clear_hf_cache()
+    clear_cache_button = mo.ui.run_button(
+        label="Clear Hugging Face Cache",
+        kind="success",
+        tooltip="Clear all downloaded models from the Hugging Face cache.",
+    )
+
+    clear_cache_button
+    return (clear_cache_button,)
+
+
+@app.cell
+def _(clear_cache_button):
+    # Clear the cache only if the button is pressed
+    if clear_cache_button.value:
+        cache_cleared_result = clear_hf_cache()
+        mo.output.append(
+            mo.vstack(
+                [
+                    mo.md("Cleared the following model repositories:"),
+                    cache_cleared_result,
+                ]
+            )
+        )
 
 
 if __name__ == "__main__":
