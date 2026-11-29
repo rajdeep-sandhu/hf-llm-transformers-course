@@ -259,7 +259,7 @@ def generative_question_answerer(
         }
     ]
 
-    answer: list[dict[str, str]] = text_generator(message)
+    answer: list[dict[str, Any]] = text_generator(message)
 
     return answer
 
