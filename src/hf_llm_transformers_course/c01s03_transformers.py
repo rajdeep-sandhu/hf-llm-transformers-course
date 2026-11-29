@@ -543,8 +543,15 @@ def _():
 
     Convert speech to text.
 
-    - `openai/whisper-large-v3` is recommended by the course, but it takes around 19 minutes on a 2 CPU core Codespace.
+    The following applies to running the notebook on a CPU 2-core, 8GB RAM, 32GB GitHub Codespace (without `persistent_cache`). Results may differ on other platforms.
+
+    - `openai/whisper-large-v3` is recommended by the course, but takes around 18m 35s on a 2-core Codespace, or crashes the Marimo kernel.
+    - `openai/whisper-medium` crashes the Marimo kernel.
+    - `openai/whisper-small` 41.5s with correct inference.
+    - `openai/whisper-base` 12s with correct inference.
     - `openai/whisper-tiny` takes 14s, with a tradeoff in accuracy.
+
+    `openai/whisper-base` is therefore used.
     """)
 
 
