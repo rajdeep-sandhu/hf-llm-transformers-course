@@ -16,7 +16,7 @@
 import marimo
 
 __generated_with = "0.26.0"
-app = marimo.App(width="full", app_title="Transformers, What Can They Do?")
+app = marimo.App(width="full", app_title="Transformers, What Can They Do? (Alternative Version)")
 
 with app.setup:
     from typing import Any
