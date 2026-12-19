@@ -16,7 +16,10 @@
 import marimo
 
 __generated_with = "0.26.0"
-app = marimo.App(width="full", app_title="Transformers, What Can They Do? (Alternative Version)")
+app = marimo.App(
+    width="full",
+    app_title="Transformers, What Can They Do? (Alternative Version)",
+)
 
 with app.setup:
     from typing import Any
@@ -44,9 +47,10 @@ def _():
     - Run this notebook in sandbox mode. From project root:
 
         ```bash
-        marimo edit --sandbox --watch "src/hf_llm_transformers_course/c01s03_transformers.py"
+        marimo edit --sandbox --watch "src/hf_llm_transformers_course/c01s03_transformers_alternative_version.py"
         ```
 
+    - The notebook uses `transformers > v5.24.0`, which does not support some of the pipelines in the original course, which likely uses a `4.x` version. The course notebooks do not pin these dependencies.
     - The notebook contains examples in addition to those from the course.
     - Results are cached to disk where possible for expensive computations.
     - The first run will, however, take longer due to model downloads and initial computation.
@@ -55,9 +59,11 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    cache_reminder = mo.md("Before finishing the notebook, press "
-                    "**Clear Hugging Face Cache** to release storage "
-                    "occupied by downloaded models.")
+    cache_reminder = mo.md(
+        "Before finishing the notebook, press "
+        "**Clear Hugging Face Cache** to release storage "
+        "occupied by downloaded models."
+    )
     mo.callout(
         value=cache_reminder,
         title="Notebook reminder!",
