@@ -1,4 +1,4 @@
-"""Chapter 1, Section 3: Transformers, What Can They Do?"""
+"""Chapter 1, Section 3: Transformers, What Can They Do? (Alternative Version)."""
 
 # /// script
 # dependencies = [
