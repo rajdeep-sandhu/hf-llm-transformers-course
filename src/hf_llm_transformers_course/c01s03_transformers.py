@@ -341,10 +341,6 @@ def _():
     """)
 
 
-@app.cell
-def _():
-    french_text: str = "Ce cours est produit par Hugging Face."
-
 @app.function
 @mo.persistent_cache
 def translate(
