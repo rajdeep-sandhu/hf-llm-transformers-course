@@ -206,9 +206,6 @@ def _():
     ## Extractive Question Answering
 
     Extracts answers to a question from a given context.
-
-    - **Text generation** is used with an instruction-tuned chat model, as the `"question-answering"` task has been removed in `transformers` v5.
-    - Alternatively `AutoModelForQuestionAnswering` can be used.
     """)
 
 
