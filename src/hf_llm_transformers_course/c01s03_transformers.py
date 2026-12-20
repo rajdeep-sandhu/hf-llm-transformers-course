@@ -212,12 +212,31 @@ def _():
     """)
 
 
+@app.function
+@mo.persistent_cache
+def answer_question(question: str, context: str):
+    """Answer a question using extractive question answering.
+
+    Args:
+        question(str): Question to answer.
+        context (str): Context from which to extract the answer.
+    """
+    question_answerer = pipeline("question-answering")
+
+    return question_answerer(question=question, context=context)
+
+
 @app.cell
 def _():
-    context: str = (
-        "My name is Mickey Mouse and I work at Disney World in Florida."
+    answer_question(
+        question="What is my name?",
+        context="My name is Mickey Mouse and I work at Disney World in Florida.",
     )
-    question: str = "Where do I work?"
+
+
+@app.cell
+def _():
+    return
 
 
 @app.cell(hide_code=True)
