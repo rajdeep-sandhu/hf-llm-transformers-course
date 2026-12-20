@@ -12,11 +12,7 @@ with app.setup:
 
     import marimo as mo
     from huggingface_hub import scan_cache_dir
-    from transformers import (
-        AutoModelForQuestionAnswering,
-        AutoTokenizer,
-        pipeline,
-    )
+    from transformers import pipeline
 
 
 @app.cell(hide_code=True)
@@ -43,9 +39,11 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    cache_reminder = mo.md("Before finishing the notebook, press "
-                    "**Clear Hugging Face Cache** to release storage "
-                    "occupied by downloaded models.")
+    cache_reminder = mo.md(
+        "Before finishing the notebook, press "
+        "**Clear Hugging Face Cache** to release storage "
+        "occupied by downloaded models."
+    )
     mo.callout(
         value=cache_reminder,
         title="Notebook reminder!",
@@ -283,7 +281,7 @@ def _():
 
 
 @app.cell
-def _(torch):
+def _(AutoModelForQuestionAnswering, AutoTokenizer, torch):
     @mo.persistent_cache
     def automodel_question_answerer(
         question: str, context: str, max_answer_length: int
