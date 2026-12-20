@@ -345,6 +345,47 @@ def _():
 def _():
     french_text: str = "Ce cours est produit par Hugging Face."
 
+@app.function
+@mo.persistent_cache
+def translate(
+    text: str, language_pair: str | None = None, model: str | None = None
+) -> list[dict[str, str]]:
+    """Translate text from one language to another.
+
+    Args:
+        text (str): Text to translate.
+        language_pair (str): Use default model for the specified pair, e.g. "en_to_fr".
+        model (str): Use a specific model, e.g. "Helsinki-NLP/opus-mt-fr-en".
+    """
+    if not (language_pair or model):
+        raise ValueError("Provide either language_pair or model")
+
+    if language_pair and model:
+        raise ValueError(
+            "Provide either language_pair or model, not both."
+        )
+
+    task: str = "translation"
+    if language_pair:
+        task = f"{task}_{language_pair}"
+
+    translator = pipeline(task=task, model=model)
+
+    return translator(text)
+
+
+@app.cell
+def _():
+    translate(
+        text="Ce cours est produit par Hugging Face.",
+        model="Helsinki-NLP/opus-mt-fr-en",
+    )
+
+
+@app.cell
+def _():
+    translate("Good morning, how are you?", language_pair="en_to_de")
+
 
 @app.cell(hide_code=True)
 def _():
