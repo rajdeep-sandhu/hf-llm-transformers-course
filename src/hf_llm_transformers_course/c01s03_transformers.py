@@ -213,8 +213,8 @@ def _():
 
 
 @app.function
-# @mo.persistent_cache
-def answer_question(question: str, context: str, model: str | None = None):
+@mo.persistent_cache
+def answer_question(question: str, context: str, model: str | None = None) -> dict[str, Any]:
     """Answer a question using extractive question answering.
 
     Args:
