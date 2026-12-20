@@ -192,12 +192,7 @@ def _():
         named_entities: list[dict[str, object]] = entity_recognizer(
             "My name is Mickey Mouse and I work at Disney World in Florida."
         )
-    return entity_recognizer, named_entities
-
-
-@app.cell
-def _(entity_recognizer):
-    entity_recognizer
+    return (named_entities,)
 
 
 @app.cell
