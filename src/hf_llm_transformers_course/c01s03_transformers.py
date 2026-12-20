@@ -308,6 +308,31 @@ def _():
         suffers an increasingly serious decline in the number of engineering graduates 
         and a lack of well-educated engineers.
     """
+    return (long_text,)
+
+
+@app.function
+@mo.persistent_cache
+def summarize(text: str) -> list[dict[str, str]]:
+    """Summarize long text.
+
+    Args:
+        text (str): Text to summarize.
+    """
+    # weights_only is set to False as the model uses legacy PyTorch checkpoint
+    # serialization, wheareas PyTorch 2.6 defaults to weights_only=True.
+    summarizer = pipeline(
+        "summarization",
+        model="sshleifer/distilbart-cnn-12-6",
+        model_kwargs={"weights_only": False},
+    )
+
+    return summarizer(text)
+
+
+@app.cell
+def _(long_text: str):
+    summarize(text=long_text)
 
 
 @app.cell(hide_code=True)
