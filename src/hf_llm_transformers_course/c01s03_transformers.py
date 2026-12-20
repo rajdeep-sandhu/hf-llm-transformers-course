@@ -218,50 +218,6 @@ def _():
         "My name is Mickey Mouse and I work at Disney World in Florida."
     )
     question: str = "Where do I work?"
-    return context, question
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ### Question Answering using Text Generation
-    """)
-
-
-@app.function
-@mo.persistent_cache
-def generative_question_answerer(
-    question: str, context: str
-) -> list[dict[str, str]]:
-    """Answer a question using text generation.
-
-    Args:
-        context (str): Context from which to extract the answer
-        question (str): The question asked
-    """
-    model_name: str = "Qwen/Qwen2.5-0.5B-Instruct"
-
-    text_generator = pipeline(task="text-generation", model=model_name)
-
-    message: list[dict[str, str]] = [
-        {
-            "role": "user",
-            "content": (
-                "Answer the question using only the provided context.\n"
-                f"Context: {context}\n"
-                f"Question: {question}"
-            ),
-        }
-    ]
-
-    answer: list[dict[str, Any]] = text_generator(message)
-
-    return answer
-
-
-@app.cell
-def _(context: str, question: str):
-    generative_question_answerer(question=question, context=context)
 
 
 @app.cell(hide_code=True)
