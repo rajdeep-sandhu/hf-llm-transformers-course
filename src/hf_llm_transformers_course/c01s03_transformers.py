@@ -213,15 +213,16 @@ def _():
 
 
 @app.function
-@mo.persistent_cache
-def answer_question(question: str, context: str):
+# @mo.persistent_cache
+def answer_question(question: str, context: str, model: str | None = None):
     """Answer a question using extractive question answering.
 
     Args:
         question(str): Question to answer.
         context (str): Context from which to extract the answer.
+        model (str): None defaults to the pipeline default.
     """
-    question_answerer = pipeline("question-answering")
+    question_answerer = pipeline("question-answering", model=model)
 
     return question_answerer(question=question, context=context)
 
