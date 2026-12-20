@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.15"
 dependencies = [
     "marimo[recommended, lsp]>=0.26.0",
+    "torch>=2.16.0",
     "transformers[sentencepiece]>=4.57.6,<5.0",
 ]
 
@@ -26,6 +27,15 @@ dev = ["pyrefly>=1.5.0"]
 [tool.uv.build-backend]
 module-name = "hf_llm_transformers_course"
 module-root = "src"
+
+# PyTorch cpu-only.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.marimo.completion]
 signature_hint_on_typing = true
