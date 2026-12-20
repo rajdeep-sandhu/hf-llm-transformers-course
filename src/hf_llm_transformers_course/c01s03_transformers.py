@@ -308,47 +308,6 @@ def _():
         suffers an increasingly serious decline in the number of engineering graduates 
         and a lack of well-educated engineers.
     """
-    return (long_text,)
-
-
-@app.function
-@mo.persistent_cache
-def generative_summarizer(
-    context: str, max_new_tokens: int = 256
-) -> list[dict[str, str]]:
-    """Summarize text using text generation.
-
-    Args:
-        context (str): Text to summarize.
-        max_new_tokens (int): Maximum number of tokens to generate.
-    """
-    model_name: str = "Qwen/Qwen2.5-0.5B-Instruct"
-
-    text_generator = pipeline(task="text-generation", model=model_name)
-
-    message: list[dict[str, str]] = [
-        {
-            "role": "user",
-            "content": (
-                "Summarize the text in the provided context.\n"
-                f"Context: {context}"
-            ),
-        }
-    ]
-
-    summary: list[dict[str, Any]] = text_generator(
-        message,
-        do_sample=False,
-        return_full_text=False,
-        max_new_tokens=max_new_tokens,
-    )
-
-    return summary
-
-
-@app.cell
-def _(long_text: str):
-    generative_summarizer(context=long_text)
 
 
 @app.cell(hide_code=True)
