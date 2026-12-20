@@ -343,7 +343,7 @@ def _():
 
 @app.cell
 def _():
-    text_to_translate: str = "Ce cours est produit par Hugging Face."
+    french_text: str = "Ce cours est produit par Hugging Face."
 
 
 @app.cell(hide_code=True)
