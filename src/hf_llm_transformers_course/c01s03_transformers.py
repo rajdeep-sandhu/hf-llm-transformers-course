@@ -234,9 +234,23 @@ def _():
     )
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Impossible Answers
+
+    - Extractive question answering fails with impossible answers.
+    - The confidence score refers to the predicted answer span, not factual correctness.
+    - This is model dependent. Models like `SQuAD 2.0` are trained on datasets with unanswerable questions and learn to return no answer when the context does not contain the required answer.
+    """)
+
+
 @app.cell
 def _():
-    return
+    answer_question(
+        question="What is my shoe size?",
+        context="My name is Mickey Mouse and I work at Disney World in Florida.",
+    )
 
 
 @app.cell(hide_code=True)
