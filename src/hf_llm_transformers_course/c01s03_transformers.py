@@ -214,7 +214,9 @@ def _():
 
 @app.function
 @mo.persistent_cache
-def answer_question(question: str, context: str, model: str | None = None) -> dict[str, Any]:
+def answer_question(
+    question: str, context: str, model: str | None = None
+) -> dict[str, Any]:
     """Answer a question using extractive question answering.
 
     Args:
@@ -251,6 +253,25 @@ def _():
     answer_question(
         question="What is my shoe size?",
         context="My name is Mickey Mouse and I work at Disney World in Florida.",
+    )
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    #### Using `SQuAD 2.0`
+
+    - Although `deepset/roberta-base-squad2` still returns the incorrect answer, the confidence score is very low.
+    - A decision rule can be added to reject the answer if the confidence is below a certain threshold.
+    """)
+
+
+@app.cell
+def _():
+    answer_question(
+        question="What is my shoe size?",
+        context="My name is Mickey Mouse and I work at Disney World in Florida.",
+        model="deepset/roberta-base-squad2",
     )
 
 
