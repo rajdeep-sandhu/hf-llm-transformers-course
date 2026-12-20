@@ -365,6 +365,7 @@ def translate(
     if language_pair:
         task = f"{task}_{language_pair}"
 
+    # pyrefly: ignore[no-matching-overload]
     translator = pipeline(task=task, model=model)
 
     return translator(text)
