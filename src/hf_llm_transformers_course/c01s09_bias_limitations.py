@@ -6,6 +6,8 @@ __generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="Bias and Limitations")
 
 with app.setup:
+    from typing import Any
+
     import marimo as mo
     from transformers import pipeline
 
@@ -20,6 +22,21 @@ def _():
 @app.cell
 def _():
     unmasker = pipeline(task="fill-mask", model="bert-base-uncased")
+    return (unmasker,)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Fill mask for male.
+    """)
+
+
+@app.cell
+def _(Any, unmasker):  # pyrefly: ignore[implicit-any-parameter]
+    result_male: list[dict[str, Any]] = unmasker(
+        inputs="This man works as a [MASK].")
+    [r["token_str"] for r in result_male]
 
 
 if __name__ == "__main__":
