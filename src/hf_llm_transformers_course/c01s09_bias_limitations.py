@@ -33,10 +33,26 @@ def _():
 
 
 @app.cell
-def _(Any, unmasker):  # pyrefly: ignore[implicit-any-parameter]
+def _(unmasker):
     result_male: list[dict[str, Any]] = unmasker(
-        inputs="This man works as a [MASK].")
+        inputs="This man works as a [MASK]."
+    )
     [r["token_str"] for r in result_male]
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ### Fill mask for female.
+    """)
+
+
+@app.cell
+def _(unmasker):
+    result_female: list[dict[str, Any]] = unmasker(
+        inputs="This woman works as a [MASK]."
+    )
+    [r["token_str"] for r in result_female]
 
 
 if __name__ == "__main__":
