@@ -17,5 +17,10 @@ def _():
     """)
 
 
+@app.cell
+def _():
+    unmasker = pipeline(task="fill-mask", model="bert-base-uncased")
+
+
 if __name__ == "__main__":
     app.run()
