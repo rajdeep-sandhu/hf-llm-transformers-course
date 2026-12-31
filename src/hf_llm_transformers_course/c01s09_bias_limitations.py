@@ -7,6 +7,7 @@ app = marimo.App(width="full", app_title="Bias and Limitations")
 
 with app.setup:
     import marimo as mo
+    from transformers import pipeline
 
 
 @app.cell
