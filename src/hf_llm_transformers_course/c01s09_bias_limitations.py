@@ -10,9 +10,11 @@ with app.setup:
     from transformers import pipeline
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
-    return
+    mo.md(r"""
+    # Bias and Limitations
+    """)
 
 
 if __name__ == "__main__":
