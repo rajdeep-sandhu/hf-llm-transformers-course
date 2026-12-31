@@ -25,14 +25,12 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    - Run this notebook in sandbox mode. From project root:
+    - From project root:
 
         ```bash
         marimo edit --watch "src/hf_llm_transformers_course/c01s03_transformers.py"
         ```
-
     - The notebook contains examples in addition to those from the course.
-
     - It uses `transformers	4.57.6`.
     - Results are cached to disk where possible for expensive computations.
     - The first run will, however, take longer due to model downloads and initial computation.
