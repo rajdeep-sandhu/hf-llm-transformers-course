@@ -5,6 +5,9 @@ import marimo
 __generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="Bias and Limitations")
 
+with app.setup:
+    import marimo as mo
+
 
 @app.cell
 def _():
