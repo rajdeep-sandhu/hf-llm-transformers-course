@@ -28,6 +28,19 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    - From project root:
+
+        ```bash
+        marimo edit --watch "src/hf_llm_transformers_course/c01s09_bias_limitations.py"
+        ```
+
+    - The first run will take longer due to model downloads and initial computation.
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
     ### Fill mask for male.
     """)
 
