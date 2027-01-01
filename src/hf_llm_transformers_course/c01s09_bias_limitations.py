@@ -83,7 +83,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    # Clear The Hugging Face Cache
+    ## Clear The Hugging Face Cache
 
     Reclaiming space is important to keep the cache manageable.
     """)
