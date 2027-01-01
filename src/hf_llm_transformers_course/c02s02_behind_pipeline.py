@@ -17,5 +17,23 @@ def _():
     """)
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Sentiment Analysis using `pipeline()`
+    """)
+
+
+@app.cell
+def _():
+    classifier = pipeline("sentiment-analysis")
+    classifier(
+        [
+            "I've been waiting for a HuggingFace course my whole life.",
+            "I hate this so much!",
+        ]
+    )
+
+
 if __name__ == "__main__":
     app.run()
