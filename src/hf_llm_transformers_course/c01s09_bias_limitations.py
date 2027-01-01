@@ -81,6 +81,14 @@ def _():
     - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
     """)
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    # Clear The Hugging Face Cache
+
+    Reclaiming space is important to keep the cache manageable.
+    """)
+
 
 if __name__ == "__main__":
     app.run()
