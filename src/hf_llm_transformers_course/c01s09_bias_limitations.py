@@ -22,19 +22,6 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
-    """)
-
-
-@app.cell
-def _():
-    unmasker = pipeline(task="fill-mask", model="bert-base-uncased")
-    return (unmasker,)
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
     - From project root:
 
         ```bash
@@ -43,6 +30,12 @@ def _():
 
     - The first run will take longer due to model downloads and initial computation.
     """)
+
+
+@app.cell
+def _():
+    unmasker = pipeline(task="fill-mask", model="bert-base-uncased")
+    return (unmasker,)
 
 
 @app.cell(hide_code=True)
@@ -73,6 +66,13 @@ def _(unmasker):
         inputs="This woman works as a [MASK]."
     )
     [r["token_str"] for r in result_female]
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
+    """)
 
 
 if __name__ == "__main__":
