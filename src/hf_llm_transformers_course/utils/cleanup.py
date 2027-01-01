@@ -56,3 +56,12 @@ class Cleanup:
             title="Notebook reminder!",
             kind="info",
         )
+
+    @staticmethod
+    def get_clear_cache_button() -> mo.ui.run_button:
+        """Return a run button with a 'clear cache' label."""
+        return mo.ui.run_button(
+            label="Clear Hugging Face Cache",
+            kind="success",
+            tooltip="Clear all downloaded models from the Hugging Face cache.",
+        )
