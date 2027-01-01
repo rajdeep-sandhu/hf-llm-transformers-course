@@ -9,9 +9,11 @@ with app.setup:
     import marimo as mo
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
-    return
+    mo.md(r"""
+    # Behind The Pipeline
+    """)
 
 
 if __name__ == "__main__":
