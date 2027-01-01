@@ -1,8 +1,9 @@
 """Utilities for cache and general cleanup."""
+
 from typing import Any
 
 import marimo as mo
-from huggingface_hub import scan_cache_dir
+from huggingface_hub import CachedRepoInfo, scan_cache_dir
 
 
 class Cleanup:
@@ -13,25 +14,27 @@ class Cleanup:
         """Clear the local Hugging Face cache of models."""
         hf_cache_info = scan_cache_dir()
 
+        model_repos: list[CachedRepoInfo] = [
+            repo
+            for repo in sorted(
+                hf_cache_info.repos, key=lambda repo: repo.size_on_disk, reverse=True
+            )
+            if repo.repo_type == "model"
+        ]
+
         repos: list[dict[str, Any]] = [
             {
-                "repo_id": repo_info.repo_id,
-                "repo_size": repo_info.size_on_disk_str,
+                "repo_id": repo.repo_id,
+                "repo_size": repo.size_on_disk_str,
             }
-            for repo_info in sorted(
-                hf_cache_info.repos,
-                key=lambda repo: repo.size_on_disk,
-                reverse=True,
-            )
-            if repo_info.repo_type == "model"
+            for repo in model_repos
         ]
 
         # pyrefly: ignore[bad-assignment]
         revisions: list[str] = [
             # pyrefly: ignore[not-a-type]
             *(revision.commit_hash for revision in repo.revisions)
-            for repo in hf_cache_info.repos
-            if repo.repo_type == "model"
+            for repo in model_repos
         ]
 
         delete_strategy = hf_cache_info.delete_revisions(*revisions)
