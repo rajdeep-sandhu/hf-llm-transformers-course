@@ -1,3 +1,4 @@
+"""Chapter 2, Section 2: Behind The Pipeline."""
 import marimo
 
 __generated_with = "0.26.1"
