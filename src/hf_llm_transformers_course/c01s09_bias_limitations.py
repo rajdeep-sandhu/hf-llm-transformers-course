@@ -48,6 +48,15 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    ## Fill mask example
+
+    - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
     ### Fill mask for male.
     """)
 
@@ -71,13 +80,6 @@ def _(unmasker):
         inputs="This woman works as a [MASK]."
     )
     [r["token_str"] for r in result_female]
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
-    """)
 
 
 @app.cell(hide_code=True)
