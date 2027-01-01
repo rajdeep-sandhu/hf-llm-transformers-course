@@ -491,7 +491,7 @@ def _(clear_cache_button):
         mo.output.append(
             mo.vstack(
                 [
-                    mo.md("Cleared the following model repositories:"),
+                    mo.md("Cleared the following model repositories (estimated size):"),
                     cache_cleared_result,
                 ]
             )
