@@ -93,6 +93,22 @@ def _():
 def _():
     clear_cache_button = Cleanup.get_clear_cache_button()
     clear_cache_button
+    return (clear_cache_button,)
+
+
+@app.cell
+def _(clear_cache_button):
+    # Clear the cache only if the button is pressed
+    if clear_cache_button.value:
+        cache_cleared_result = Cleanup.clear_hf_cache()
+        mo.output.append(
+            mo.vstack(
+                [
+                    mo.md("Cleared the following model repositories (estimated size):"),
+                    cache_cleared_result,
+                ]
+            )
+        )
 
 
 if __name__ == "__main__":
