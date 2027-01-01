@@ -54,9 +54,7 @@ def _():
 
 @app.cell
 def _(unmasker):
-    result_male: list[dict[str, Any]] = unmasker(
-        inputs="This man works as a [MASK]."
-    )
+    result_male: list[dict[str, Any]] = unmasker(inputs="This man works as a [MASK].")
     [r["token_str"] for r in result_male]
 
 
@@ -81,6 +79,7 @@ def _():
     - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
     """)
 
+
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
@@ -88,6 +87,12 @@ def _():
 
     Reclaiming space is important to keep the cache manageable.
     """)
+
+
+@app.cell(hide_code=True)
+def _():
+    clear_cache_button = Cleanup.get_clear_cache_button()
+    clear_cache_button
 
 
 if __name__ == "__main__":
