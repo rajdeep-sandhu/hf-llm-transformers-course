@@ -11,6 +11,8 @@ with app.setup:
     import marimo as mo
     from transformers import pipeline
 
+    from hf_llm_transformers_course.utils import Cleanup
+
 
 @app.cell(hide_code=True)
 def _():
@@ -30,6 +32,11 @@ def _():
 
     - The first run will take longer due to model downloads and initial computation.
     """)
+
+
+@app.cell(hide_code=True)
+def _():
+    Cleanup.hf_cache_clear_reminder()
 
 
 @app.cell
