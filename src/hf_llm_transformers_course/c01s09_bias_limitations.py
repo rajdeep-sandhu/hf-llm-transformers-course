@@ -19,6 +19,13 @@ def _():
     """)
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    - BERT's fill-mask predictions have a gender bias, even though it is pre-trained on apparently neutral data.
+    """)
+
+
 @app.cell
 def _():
     unmasker = pipeline(task="fill-mask", model="bert-base-uncased")
