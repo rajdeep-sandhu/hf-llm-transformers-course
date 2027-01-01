@@ -11,8 +11,9 @@ with app.setup:
     from typing import Any
 
     import marimo as mo
-    from huggingface_hub import scan_cache_dir
     from transformers import pipeline
+
+    from hf_llm_transformers_course.utils import Cleanup
 
 
 @app.cell(hide_code=True)
@@ -479,39 +480,6 @@ def _():
     """)
 
 
-@app.function
-def clear_hf_cache() -> tuple[list[dict[str, Any]], str]:
-    """Clear the local Hugging Face cache of models."""
-    hf_cache_info = scan_cache_dir()
-
-    repos: list[dict[str, Any]] = [
-        {
-            "repo_id": repo_info.repo_id,
-            "repo_size": repo_info.size_on_disk_str,
-        }
-        for repo_info in sorted(
-            hf_cache_info.repos,
-            key=lambda repo: repo.size_on_disk,
-            reverse=True,
-        )
-    ]
-
-    # pyrefly: ignore[bad-assignment]
-    revisions: list[str] = [
-        # pyrefly: ignore[not-a-type]
-        *(revision.commit_hash for revision in repo.revisions)
-        for repo in hf_cache_info.repos
-        if repo.repo_type == "model"
-    ]
-
-    delete_strategy = hf_cache_info.delete_revisions(*revisions)
-    expected_freed_size: str = delete_strategy.expected_freed_size_str
-
-    delete_strategy.execute()
-
-    return repos, expected_freed_size
-
-
 @app.cell(hide_code=True)
 def _():
     clear_cache_button = mo.ui.run_button(
@@ -528,7 +496,7 @@ def _():
 def _(clear_cache_button):
     # Clear the cache only if the button is pressed
     if clear_cache_button.value:
-        cache_cleared_result = clear_hf_cache()
+        cache_cleared_result = Cleanup.clear_hf_cache()
         mo.output.append(
             mo.vstack(
                 [
