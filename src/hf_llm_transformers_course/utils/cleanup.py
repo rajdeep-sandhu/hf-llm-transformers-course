@@ -23,6 +23,7 @@ class Cleanup:
                 key=lambda repo: repo.size_on_disk,
                 reverse=True,
             )
+            if repo_info.repo_type == "model"
         ]
 
         # pyrefly: ignore[bad-assignment]
