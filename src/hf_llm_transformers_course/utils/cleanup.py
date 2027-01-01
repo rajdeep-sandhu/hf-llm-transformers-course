@@ -1,6 +1,7 @@
 """Utilities for cache and general cleanup."""
 from typing import Any
 
+import marimo as mo
 from huggingface_hub import scan_cache_dir
 
 
@@ -38,3 +39,18 @@ class Cleanup:
         delete_strategy.execute()
 
         return repos, expected_freed_size
+
+    @staticmethod
+    def hf_cache_clear_reminder() -> mo.callout:
+        """Return a reminder to clear the Hugging Face cache."""
+        cache_reminder = mo.md(
+            "Before finishing the notebook, press "
+            "**Clear Hugging Face Cache** to release storage "
+            "occupied by downloaded models."
+        )
+
+        return mo.callout(
+            value=cache_reminder,
+            title="Notebook reminder!",
+            kind="info",
+        )

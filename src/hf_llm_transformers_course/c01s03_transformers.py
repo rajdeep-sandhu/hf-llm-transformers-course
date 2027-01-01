@@ -40,16 +40,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    cache_reminder = mo.md(
-        "Before finishing the notebook, press "
-        "**Clear Hugging Face Cache** to release storage "
-        "occupied by downloaded models."
-    )
-    mo.callout(
-        value=cache_reminder,
-        title="Notebook reminder!",
-        kind="info",
-    )
+    Cleanup.hf_cache_clear_reminder()
 
 
 @app.cell(hide_code=True)
