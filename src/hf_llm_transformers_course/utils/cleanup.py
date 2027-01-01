@@ -1,7 +1,5 @@
 """Utilities for cache and general cleanup."""
 
-from typing import Any
-
 import marimo as mo
 from huggingface_hub import CachedRepoInfo, scan_cache_dir
 
@@ -10,7 +8,7 @@ class Cleanup:
     """Utilities for cache and general cleanup."""
 
     @staticmethod
-    def clear_hf_cache() -> tuple[list[dict[str, Any]], str]:
+    def clear_hf_cache() -> tuple[list[dict[str, str]], str]:
         """Clear the local Hugging Face cache of models."""
         hf_cache_info = scan_cache_dir()
 
@@ -22,7 +20,7 @@ class Cleanup:
             if repo.repo_type == "model"
         ]
 
-        repos: list[dict[str, Any]] = [
+        repos: list[dict[str, str]] = [
             {
                 "repo_id": repo.repo_id,
                 "repo_size": repo.size_on_disk_str,
