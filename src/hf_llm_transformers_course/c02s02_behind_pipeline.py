@@ -35,5 +35,14 @@ def _():
     )
 
 
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Sentiment Analysis without Using `pipeline()`
+
+    - This is an approximation of the steps used by `pipeline()`, to accomplish the same task manually.
+    """)
+
+
 if __name__ == "__main__":
     app.run()
