@@ -7,7 +7,7 @@ app = marimo.App(width="full", app_title="Behind The Pipeline")
 
 with app.setup:
     import marimo as mo
-    from transformers import pipeline
+    from transformers import AutoTokenizer, pipeline
 
 
 @app.cell(hide_code=True)
@@ -15,6 +15,15 @@ def _():
     mo.md(r"""
     # Behind The Pipeline
     """)
+
+
+@app.cell
+def _():
+    raw_inputs: list[str] = [
+        "I've been waiting for a HuggingFace course my whole life.",
+        "I hate this so much!",
+    ]
+    return (raw_inputs,)
 
 
 @app.cell(hide_code=True)
@@ -25,14 +34,9 @@ def _():
 
 
 @app.cell
-def _():
+def _(raw_inputs: list[str]):
     classifier = pipeline("sentiment-analysis")
-    classifier(
-        [
-            "I've been waiting for a HuggingFace course my whole life.",
-            "I hate this so much!",
-        ]
-    )
+    classifier(raw_inputs)
 
 
 @app.cell(hide_code=True)
@@ -42,6 +46,12 @@ def _():
 
     - This is an approximation of the steps used by `pipeline()`, to accomplish the same task manually.
     """)
+
+
+@app.cell
+def _():
+    checkpoint: str = "distilbert-base-uncased-finetuned-sst-2-english"
+    tokenizer = AutoTokenizer.from_pretrained(checkpoint)
 
 
 if __name__ == "__main__":
