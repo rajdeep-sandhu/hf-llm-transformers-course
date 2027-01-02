@@ -7,7 +7,7 @@ app = marimo.App(width="full", app_title="Behind The Pipeline")
 
 with app.setup:
     import marimo as mo
-    from transformers import AutoTokenizer, pipeline
+    from transformers import AutoTokenizer, BatchEncoding, pipeline
 
 
 @app.cell(hide_code=True)
@@ -53,6 +53,15 @@ def _():
 def _():
     checkpoint: str = "distilbert-base-uncased-finetuned-sst-2-english"
     tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+    return (tokenizer,)
+
+
+@app.cell
+def _(raw_inputs: list[str], tokenizer):
+    inputs: BatchEncoding = tokenizer(
+        raw_inputs, padding=True, truncation=True, return_tensors="pt"
+    )
+    inputs
 
 
 if __name__ == "__main__":
