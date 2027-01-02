@@ -35,6 +35,7 @@ def _():
 
 @app.cell
 def _(raw_inputs: list[str]):
+    # pyrefly: ignore[no-matching-overload]
     classifier = pipeline("sentiment-analysis")
     classifier(raw_inputs)
 
